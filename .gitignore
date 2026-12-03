@@ -1,0 +1,11 @@
+# Rime 运行时产物 / 机器本地状态，都不入库
+build/
+sync/
+*.userdb/
+user.yaml
+installation.yaml
+
+# 系统垃圾文件
+.DS_Store
+Thumbs.db
+desktop.ini

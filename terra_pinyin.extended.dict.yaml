@@ -1,0 +1,10 @@
+# Rime dictionary
+# terra_pinyin 的派生词典：日本語方案的反查（putonghua_to_kanji_lookup）依赖此名。
+# 上游：https://github.com/rime/rime-terra-pinyin
+---
+name: terra_pinyin.extended
+version: "1.0"
+sort: by_weight
+import_tables:
+  - terra_pinyin
+...
