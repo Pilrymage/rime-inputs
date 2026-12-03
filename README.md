@@ -6,7 +6,7 @@
 
 * 这个目录**就是** Rime 的「用户文件夹」，clone 下来即可直接用，没有构建步骤。
 * 只发布**配置与方案**：`build/`、`*.userdb/`、`user.yaml`、`installation.yaml` 属于机器本地状态，不入库。
-* 体积较大的词典交给 **Git LFS**（清单见 [体积与 LFS](#8-体积与-lfs)）。
+* 体积较大的词典交给 **Git LFS**（清单见 [体积与 LFS](#10-体积与-lfs)）。
 * 上游来源与许可见 **[docs/SOURCES.md](docs/SOURCES.md)**。
 
 > **English** — My personal Rime user directory, one schema per language: 虎码 Tiger (Chinese shape
@@ -52,7 +52,7 @@ Unicode 编码提示、字符集分区提示、常用字集过滤。
 
 ## 3. 保留待修订的其他语言
 
-按语言留着、随时可以启用；下一轮会逐个收尾（见 §8 路线图）：
+按语言留着、随时可以启用；下一轮会逐个收尾（见 §9 路线图）：
 
 | 语言 | 方案（`schema_id`） |
 |------|----------------------|
@@ -73,7 +73,7 @@ Unicode 编码提示、字符集分区提示、常用字集过滤。
 | 虎码词库与虎碼繁 | `tigress*`、`huma_*` | 只用官方单字 `tiger`，词组交给双拼 |
 | 韓語形码 | `hangeul` / `hangeul2set` / `phrases.kr_more` | 韓語只用罗马字布键的 `hangyl` |
 | 语言模型 | `essay*.txt`、`zh-hant-t-essay-*.gram`、`grammar.yaml` | 八股文语言模型，无方案引用 |
-| 备用模板 | `emoji_suggestion.yaml`、`zhuyin.yaml`、`PY_c.txt`、`01 双拼反查配置…/` | 无引用（`pinyin.yaml` 保留，见 §4） |
+| 备用模板 | `emoji_suggestion.yaml`、`zhuyin.yaml`、`PY_c.txt`、`01 双拼反查配置…/` | 无引用（`pinyin.yaml` 保留，见 §6） |
 
 取回方式：`git log --diff-filter=D --name-only` 找到删除它的提交，`git checkout <sha>~ -- <文件>`。
 
@@ -147,7 +147,7 @@ ln -sfn ~/.config/rime ~/.local/share/fcitx5/rime
 * **加新语言**：放 `<name>.schema.yaml` + `<name>.dict.yaml`，进 `schema_list`，
   再到 `docs/SOURCES.md` 登记上游与许可。
 
-每门语言各自的 `*.custom.yaml`（页大小、开关默认值）是下一步要补的，见 §8。
+每门语言各自的 `*.custom.yaml`（页大小、开关默认值）是下一步要补的，见 §9。
 
 ## 7. 已知问题
 
@@ -155,7 +155,7 @@ ln -sfn ~/.config/rime ~/.local/share/fcitx5/rime
    `hannomPS.dict.yaml`（上游整合包即缺）。部署不报错，只是该面板为空。
 2. **日本語普通话反查的 prism 仍是上游写死的 `td_pinyin_flypy`。** 数据（`terra_pinyin.extended`）
    已补齐并成功编译，但该 prism 本仓库没有，按双拼编码输入的切分未必对得上 ——
-   目前算「数据到位、编码映射未通」，见 §8。
+   目前算「数据到位、编码映射未通」，见 §9。
 3. **部署日志里的 `missing input schema; skipped unsatisfied dependency`** 若重新出现，说明
    `terra_pinyin.extended.schema.yaml` 丢了；它不是警告而是真缺编译产物（反查会没数据）。
 4. **`hangyl` 编译时有 `Encode failure` 噪音**（`무등`、`청개비` 等几条）：上游词表里混了坏字节，
