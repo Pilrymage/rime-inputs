@@ -1,0 +1,17 @@
+# Rime schema（仅用于编译，不进 schema_list）
+# 理由：japanese.schema.yaml 的 dependencies 里写了 terra_pinyin.extended，
+# 而 putonghua_to_kanji_lookup 需要字典 terra_pinyin.extended。
+# 上游 rime-terra-pinyin 只发布 terra_pinyin，故这里补一个「伪方案」，
+# 让部署为派生词典生成 prism / table / reverse，并让依赖名能被解析。
+schema:
+  schema_id: terra_pinyin.extended
+  name: "地球拼音·派生（仅编译·勿用）"
+  version: "1.0"
+  description: 仅供 terra_pinyin.extended 词典与 prism 的编译，本身不能打字。
+
+translator:
+  dictionary: terra_pinyin.extended
+  enable_user_dict: false
+  enable_encoder: false
+  enable_sentence: false
+  enable_completion: false

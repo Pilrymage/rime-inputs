@@ -22,7 +22,7 @@ macOS 的 `~/Library/Rime` 和 Linux 的 `~/.local/share/fcitx5/rime`。
 | # | 方案 | `schema_id` | 编码方式 | 反查与辅助 |
 |---|------|--------------|----------|------------|
 | 1 | 한글 ₀.₉₃ | `hangyl` | 谚文字母按罗马字母布键：`ㄱg ㄴn ㄷd ㄹlr ㅁm ㅂbv ㅅs ㅇqx` | 汉字反查用 `hangyl_hanja` |
-| 2 | 日本語 v0.2 | `japanese` | かな罗马字，`'` 分音节，`-`→`ー` | ` ` + 拼音 = 普通话转汉字；` `H 笔画；` `K 韩语汉字；` `V 喃字（词典缺失，见 §6） |
+| 2 | 日本語 v0.2 | `japanese` | かな罗马字，`'` 分音节，`-`→`ー` | `` ` `` + 拼音 → 汉字（词典已补，prism 待修）；`` ` ``H 笔画；`` ` ``K 韩语汉字；`` ` ``V 喃字（词典缺失）——三条都见 §6 |
 | 3 | 虎码官方单字 | `tiger` | 4 码定长形码，`;` 引导串自动上屏；默认**西文**状态 | ` ` + 拼音反查（词典 `PY_c`）、`core2022` 字集过滤、`easy_english` 临时英文 |
 | 4 | APL Boot | `apl_boot` | — | 只为生成 `apl` 需要的 prism，平时不用选它 |
 | 5 | APL | `apl` | APL 符号直出，仅需 ASCII 键位 | 需安装 `APL385 Unicode` 字体（[Dyalog](https://www.dyalog.com/apl-font-keyboard.htm)） |
@@ -86,7 +86,8 @@ ln -sfn ~/.config/rime ~/.local/share/fcitx5/rime
 ├── weasel.custom.yaml       # Weasel 外观：配色 aqua
 ├── *.schema.yaml            # 方案定义
 ├── *.dict.yaml              # 词典（大文件在 LFS）
-├── terra_pinyin.extended.dict.yaml  # 派生词典，供日本語的普通话反查
+├── terra_pinyin.extended.dict.yaml   # 派生词典（import terra_pinyin），供日本語的普通话反查
+├── terra_pinyin.extended.schema.yaml # 配套伪方案，只为编译上面那本词典
 ├── rime.lua + lua/          # Lua 过滤器／翻译器
 ├── opencc/                  # 繁简、转写、emoji 映射表（.txt 为源，.ocd 由部署生成）
 ├── punctuation.yaml         # 标点预设（punctuator 的 full_shape / half_shape）
@@ -121,10 +122,15 @@ ln -sfn ~/.config/rime ~/.local/share/fcitx5/rime
 1. **日本語的喃字反查（` `V）没有词典。** `japanese.schema.yaml` 引用了 `hannomPS`，但目录里只有
    `hannomPS.userdb`，没有 `hannomPS.dict.yaml`（上游整合包缺文件）。部署不报错，只是该反查面板为空，
    日文输入本体不受影响。
-2. **`terra_pinyin.extended` 依赖提示。** 它只是派生的**词典**不是方案，部署日志里那句
-   `skipped unsatisfied dependency: terra_pinyin.extended` 属正常，可忽略。
-3. **日本語普通话反查的 prism。** `putonghua_to_kanji_lookup` 写了 `prism: td_pinyin_flypy`，
-   本目录没有该 prism，音节切分可能不按预期（待验证）。
+2. **日本語普通话反查（` ` + 拼音）。** 上游把 `dependencies` 与 `dictionary` 都写成了
+   `terra_pinyin.extended`，而 rime-terra-pinyin 只发布 `terra_pinyin`，所以直接搬过来会缺文件。
+   本仓库补了两样东西把它补齐：`terra_pinyin.extended.dict.yaml`（5 行派生词典）
+   + `terra_pinyin.extended.schema.yaml`（伪方案，只负责编译）。部署日志里
+   `dictionary 'terra_pinyin.extended' is ready` 即表示生效，`missing input schema` 警告随之消失。
+3. **同一反查的 prism 仍缺。** `putonghua_to_kanji_lookup` 写死了 `prism: td_pinyin_flypy`
+   （rime-terra-pinyin 的「地球双拼·小鹤」系列），本目录没有它，所以按双拼编码输入的切分
+   未必对得上；**该反查目前只算「数据到位、编码映射未通」**。两条修法：补 `td_pinyin_flypy`
+   的 prism 源，或把 lookup 的 `dictionary` 改成已验证可用的 `PY_c`（`tiger` 用的那套）。
 4. `tigress`、`huma_trad` 等未启用方案的词典仍在库里，占体积但不加载。
 
 ## 7. 路线图
@@ -132,6 +138,7 @@ ln -sfn ~/.config/rime ~/.local/share/fcitx5/rime
 * [x] 清掉无引用的死文件（八股文语言模型 `essay*.txt`、`*.gram`、`PY_c.txt`）与 `build/`
 * [ ] 按语言裁方案：只保留实际使用的方案与其依赖，去掉 28 个闲置方案
 * [ ] 补 `hannomPS` 喃字词典，恢复日本語的 ` `V 反查
+* [ ] 给 `putonghua_to_kanji_lookup` 补 `td_pinyin_flypy` prism，或改指 `PY_c`
 * [ ] 每门语言各自的 `*.custom.yaml`（页大小、配色、开关默认值）
 
 ## 8. 体积与 LFS
