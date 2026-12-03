@@ -2,21 +2,15 @@
 * -text
 
 # 大词典走 Git LFS（只发布，不需要逐行 diff）。
-# 克隆前先 git lfs install，否则拿到的是指针文件。
+# 克隆前先 git lfs install，否则拿到的是指针文件（132 字节的 version https://git-lfs...）。
 easy_english.dict.yaml filter=lfs diff=lfs merge=lfs -text
 hangyl.dict.yaml filter=lfs diff=lfs merge=lfs -text
-huma.char.dict.yaml filter=lfs diff=lfs merge=lfs -text
-huma.phrase.dict.yaml filter=lfs diff=lfs merge=lfs -text
-huma_spelling_pseudo.dict.yaml filter=lfs diff=lfs merge=lfs -text
 japanese.jmdict.dict.yaml filter=lfs diff=lfs merge=lfs -text
 japanese.mozc.dict.yaml filter=lfs diff=lfs merge=lfs -text
 jyut6ping3.phrase.dict.yaml filter=lfs diff=lfs merge=lfs -text
 jyut6ping3.words.dict.yaml filter=lfs diff=lfs merge=lfs -text
 loengfan.dict.yaml filter=lfs diff=lfs merge=lfs -text
-phrases.kr_more.dict.yaml filter=lfs diff=lfs merge=lfs -text
 PY_c.dict.yaml filter=lfs diff=lfs merge=lfs -text
 stroke.dict.yaml filter=lfs diff=lfs merge=lfs -text
 terra_pinyin.dict.yaml filter=lfs diff=lfs merge=lfs -text
 tiger.dict.yaml filter=lfs diff=lfs merge=lfs -text
-tigress.dict.yaml filter=lfs diff=lfs merge=lfs -text
-tigress_ci.dict.yaml filter=lfs diff=lfs merge=lfs -text

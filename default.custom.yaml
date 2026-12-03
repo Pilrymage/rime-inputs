@@ -1,13 +1,16 @@
-customization:
-  distribution_code_name: Weasel
-  distribution_version: 0.17.4
-  generator: "Rime::SwitcherSettings"
-  modified_time: "Thu Nov 20 19:45:17 2025"
-  rime_version: 1.13.1
+# Rime 全局配置（patch 入口）
+# 改完必须重新部署：Weasel 托盘 → 重新部署，或
+#   & "$env:ProgramFiles\Rime\weasel-0.17.4\WeaselDeployer.exe" /deploy
 patch:
   schema_list:
-    - {schema: hangyl}
-    - {schema: japanese}
-    - {schema: tiger}
-    - {schema: apl_boot}
-    - {schema: apl}
+    # 中文 · 形码：虎码官方单字（反引号 + 拼音反查，依赖 PY_c / core2022 / easy_english）
+    - schema: tiger
+    # 中文 · 双拼：自然码（朙月拼音词库 luna_pinyin + 字型反查）
+    - schema: double_pinyin
+    # 日本語：かな罗马字
+    - schema: japanese
+    # 韓国語：谚文罗马字布键（한글）
+    - schema: hangyl
+    # APL：apl_boot 只为生成 apl 需要的 prism，平时不必选它
+    - schema: apl_boot
+    - schema: apl
