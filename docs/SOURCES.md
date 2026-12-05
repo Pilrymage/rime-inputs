@@ -144,3 +144,20 @@ git diff --stat HEAD huma-upstream/main -- '*.dict.yaml' 'tiger.schema.yaml'
 ```
 
 大词典在 LFS 里，`git diff` 只比指针 —— 真要逐字比对得先 `git lfs pull` 拿内容。
+
+## 12. 键盘型方案（本仓库自有，参考了社区思路）
+
+三个 `*_mnemonic` / `latin_ext` 方案由本仓库的 `tools/keyboards/gen_keyboards.py` 生成，
+是**原创实现**；但码位设计参考了下列项目，特此注明：
+
+| 项目 | 借鉴了什么 | 许可 |
+|------|-----------|------|
+| [洋蔥 Onion_Rime_Files](https://github.com/oniondelta/Onion_Rime_Files) 的 `greek` / `cyrillic` | 希腊语助记码位（`h`=η `q`=θ `j`=ξ `u`=ψ `w`=ω）、`;` 作分组前缀的思路 | 上游未声明明确许可 |
+| [AlephAlpha 的 `jcuken` gist](https://gist.github.com/AlephAlpha/0f2c1286a69b5f1d15daf95b11d2f8a4) | 「用 Rime 直接出西里尔」的可行性验证（用 punctuator 替换键位） | 未声明 |
+| [lingrottin/tienyu_rus](https://github.com/lingrottin/tienyu_rus) | 拉丁→西里尔的助记映射表（本仓库改成了单键即时上屏） | MIT |
+| [biopolyhedron/rime-latin-international](https://github.com/biopolyhedron/rime-latin-international) | `;` + 基字母 + 附标键的整体编码范式 | 未声明（作者保留版权） |
+| [Unicode Character Database](https://www.unicode.org/ucd/) | 附标字母的分解数据（生成器用 `unicodedata` 推导码位） | Unicode License |
+
+差异说明：上述项目多为「词库型」（要按空格确认、可选候选），本仓库三个方案是
+**单键即时上屏的键盘型**，靠 `speller/auto_select` + 前缀无歧义码实现，
+因此码表更小（俄 64 / 希 68 / 拉丁 505 条）且不需要词库。

@@ -3,14 +3,23 @@
 #   & "$env:ProgramFiles\Rime\weasel-0.17.4\WeaselDeployer.exe" /deploy
 patch:
   schema_list:
-    # 中文 · 形码：虎码官方单字（反引号 + 拼音反查，依赖 PY_c / core2022 / easy_english）
+    # ── 中文 ──
+    # 形码：虎码官方单字（反引号 + 拼音反查，依赖 PY_c / core2022 / easy_english）
     - schema: tiger
-    # 中文 · 双拼：自然码（朙月拼音词库 luna_pinyin + 字型反查）
+    # 拼音：自然码双拼（词库 luna_pinyin + 字型反查）
     - schema: double_pinyin
-    # 日本語：かな罗马字
+    # ── 其他语言 ──
+    # 日語：かな罗马字
     - schema: japanese
     # 韓国語：谚文罗马字布键（한글）
     - schema: hangyl
+    # Русский：英文布局助记键打俄语（tools/keyboards/gen_keyboards.py 生成）
+    - schema: russian_mnemonic
+    # Ελληνικά：英文布局助记键打希腊语（同上）
+    - schema: greek_mnemonic
+    # Latin：英文直打 + `;` 附标，覆盖西欧/北欧/中欧/土耳其/越南（同上）
+    - schema: latin_ext
+    # ── 符号 ──
     # APL：apl_boot 只为生成 apl 需要的 prism，平时不必选它
     - schema: apl_boot
     - schema: apl

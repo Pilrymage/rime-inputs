@@ -1,0 +1,62 @@
+# Rime schema —— 由 tools/keyboards/gen_keyboards.py 生成，请改生成器
+# encoding: utf-8
+
+schema:
+  schema_id: russian_mnemonic
+  name: Русский · 助记
+  version: "1.0"
+  description: |
+    在英文布局上直接敲俄语（仿 Windows 助记键俄语键盘）：
+      a=а b=б v=в g=г d=д e=е j=ж z=з i=и y=й k=к l=л m=м n=н o=о p=п
+      r=р s=с t=т u=у f=ф h=х w=ш '=ь "=ъ
+      ;e=ё ;c=ч ;x=щ ;y=ы ;q=э ;u=ю ;a=я
+    Shift 出大写。每键即时上屏，不需要按空格确认。
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [ 開, 英 ]
+
+engine:
+  processors:
+    - ascii_composer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - table_translator
+
+menu:
+  page_size: 5
+
+speller:
+  # 单键即时上屏；`;` 为第二层、`;;` 为第三层分组，均不为完整码
+  alphabet: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ;'\""
+  delimiter: ""
+  auto_select: true
+  max_code_length: 5
+
+translator:
+  dictionary: russian_mnemonic
+  enable_user_dict: false
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 1
+
+punctuator:
+  import_preset: default
+
+key_binder:
+  import_preset: default
+
+recognizer:
+  import_preset: default

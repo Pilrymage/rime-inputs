@@ -9,3 +9,7 @@ installation.yaml
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Python 生成器的字节码缓存
+__pycache__/
+*.pyc

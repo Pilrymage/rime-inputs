@@ -1,0 +1,74 @@
+# Rime dictionary —— 由 tools/keyboards/gen_keyboards.py 生成，请改生成器
+# encoding: utf-8
+# 拉丁 → 西里尔（助记式）：'=ь "=ъ ;e=ё ;c=ч ;x=щ ;y=ы ;q=э ;u=ю ;a=я
+---
+name: russian_mnemonic
+version: "1.0"
+sort: original
+use_preset_vocabulary: false
+...
+
+а	a
+А	A
+б	b
+Б	B
+в	v
+В	V
+г	g
+Г	G
+д	d
+Д	D
+е	e
+Е	E
+ж	j
+Ж	J
+з	z
+З	Z
+и	i
+И	I
+й	y
+Й	Y
+к	k
+К	K
+л	l
+Л	L
+м	m
+М	M
+н	n
+Н	N
+о	o
+О	O
+п	p
+П	P
+р	r
+Р	R
+с	s
+С	S
+т	t
+Т	T
+у	u
+У	U
+ф	f
+Ф	F
+х	h
+Х	H
+ш	w
+Ш	W
+ь	'
+Ь	;'
+ъ	"
+Ъ	;"
+ё	;e
+Ё	;E
+ч	;c
+Ч	;C
+щ	;x
+Щ	;X
+ы	;y
+Ы	;Y
+э	;q
+Э	;Q
+ю	;u
+Ю	;U
+я	;a
+Я	;A

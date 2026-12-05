@@ -1,0 +1,64 @@
+# Rime schema —— 由 tools/keyboards/gen_keyboards.py 生成，请改生成器
+# encoding: utf-8
+
+schema:
+  schema_id: latin_ext
+  name: Latin · 欧洲附标
+  version: "1.0"
+  description: |
+    英文布局照常连打；附标用「`;` + 基字母 + 附标键」：
+      ' 锐   ` 钝   ^ 抑扬   ~ 波浪   " 分音   o 上圈   , 下加符   - 长音
+      . 上点  u 短音  v 抑扬符  / 斜线  k 反尾形  = 双锐  b 下逗  d 下点  h 上钩  + 角
+    例：á=;a'  à=;a`  â=;a^  ã=;a~  ä=;a"  å=;ao  ç=;c,  ł=;l/  ş=;s,  ø=;o/
+        đ=;d/  ő=;o=  ș=;s,  ạ=;ad  ả=;ah
+    叠附标（越南语）用第三层：Ấ=;;a^'  ậ=;;ad^  ể=;;e^h
+    覆盖 Latin-1、Latin Extended-A/B、Latin Extended Additional。
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [ 開, 英 ]
+
+engine:
+  processors:
+    - ascii_composer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - table_translator
+
+menu:
+  page_size: 9
+
+speller:
+  # 单键即时上屏；`;` 为第二层、`;;` 为第三层分组，均不为完整码
+  alphabet: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ;'\"`^~/=+-."
+  delimiter: ""
+  auto_select: true
+  max_code_length: 5
+
+translator:
+  dictionary: latin_ext
+  enable_user_dict: false
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 1
+
+punctuator:
+  import_preset: default
+
+key_binder:
+  import_preset: default
+
+recognizer:
+  import_preset: default
